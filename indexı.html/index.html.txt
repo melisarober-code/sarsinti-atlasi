@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarsıntı Atlası</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1e3d59;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+    }
+    .search-box {
+      text-align: center;
+      margin: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #1e3d59;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1e3d59;
+      color: #fff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sarsıntı Atlası</h1>
+    <p>Türkiye’de Son 50 Yıldaki Büyük Depremler</p>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Deprem ara (ör. Van, İzmit)...">
+  </div>
+
+  <table id="quakeTable">
+    <tr>
+      <th>Tarih</th>
+      <th>Bölge</th>
+      <th>Büyüklük (Mw)</th>
+      <th>Can Kaybı</th>
+      <th>Notlar</th>
+    </tr>
+    <tr><td>1976</td><td>Van Çaldıran</td><td>7.5</td><td>~3,840</td><td>Doğu Anadolu Fay Hattı</td></tr>
+    <tr><td>1980</td><td>Çorum</td><td>7.7</td><td>~57</td><td>Orta Anadolu</td></tr>
+    <tr><td>1983</td><td>Erzurum</td><td>6.9</td><td>~1,155</td><td>Kuzeydoğu Anadolu</td></tr>
+    <tr><td>1992</td><td>Erzincan</td><td>6.8</td><td>~653</td><td>Kuzey Anadolu Fay Hattı</td></tr>
+    <tr><td>1999</td><td>İzmit (Kocaeli)</td><td>7.4</td><td>~17,480</td><td>Türkiye’nin en yıkıcı depremi</td></tr>
+    <tr><td>1999</td><td>Düzce</td><td>7.2</td><td>~845</td><td>Kuzey Anadolu Fay Hattı</td></tr>
+    <tr><td>2011</td><td>Van-Erciş</td><td>7.2</td><td>~604</td><td>Van Gölü çevresi</td></tr>
+    <tr><td>2020</td><td>Elazığ-Sivrice</td><td>6.8</td><td>~41</td><td>Doğu Anadolu Fay Hattı</td></tr>
+    <tr><td>2020</td><td>İzmir-Seferihisar</td><td>6.6</td><td>~117</td><td>Ege Denizi kaynaklı</td></tr>
+    <tr><td>2023</td><td>Kahramanmaraş</td><td>7.7 + 7.6</td><td>~50,000</td><td>Çifte deprem, Cumhuriyet tarihinin en büyük felaketi</td></tr>
+  </table>
+
+  <footer>
+    <p>&copy; 2026 Sarsıntı Atlası | Türkiye Deprem Tarihi</p>
+  </footer>
+
+  <script>
+    // Basit arama fonksiyonu
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+      let filter = this.value.toLowerCase();
+      let rows = document.querySelectorAll('#quakeTable tr');
+      rows.forEach((row, index) => {
+        if (index === 0) return; // başlık satırını atla
+        let text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
